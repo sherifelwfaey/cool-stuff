@@ -14,11 +14,11 @@
 export const games = [
   { id: 'bubblewrap', name: 'Bubble Wrap', emoji: '🫧', description: 'An endless sheet. Pop as many as you like.', module: './games/bubblewrap/bubblewrap.js', note: 'No score. Just pops.' },
   { id: 'pond', name: 'Still Pond', emoji: '🪷', description: 'Touch the water. Watch it ripple.', module: './games/pond/pond.js', note: 'No score. Just ripples.' },
+  { id: 'garden', name: 'Tiny Garden', emoji: '🌷', description: 'Plant something. Watch it grow.', module: './games/garden/garden.js', note: 'No score. Just growing.' },
+  { id: 'breath', name: 'Cloud Breath', emoji: '☁️', description: 'Follow a slow, gentle breath.', module: './games/breath/breath.js', note: 'No score. Just breathing.' },
   { id: 'snake', name: 'Snake', emoji: '🐍', description: 'Glide around, nibble snacks, grow a little.', module: './games/snake/snake.js' },
 ];
 
 /* Placeholder cards so the hub feels complete. Move one up to `games` when it's built. */
-export const comingSoon = [
-  { name: 'Tiny Garden', emoji: '🌷', description: 'Plant something. Watch it grow.' },
-  { name: 'Cloud Breath', emoji: '☁️', description: 'Follow a slow, gentle breath.' },
-];
+// Example: { name: 'Star Sorter', emoji: '⭐', description: 'Tidy the night sky.' },
+export const comingSoon = [];

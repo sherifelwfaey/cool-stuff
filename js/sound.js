@@ -100,6 +100,30 @@ const SOUNDS = {
   },
   // Fresh sheet: a soft, low whoosh.
   sheet: () => noise({ dur: 0.45, volume: 0.05, freq: 300, sweepTo: 1400, type: 'lowpass', q: 0.7 }),
+  // Breathing: a slow, soft swell that glides between two notes over `dur` seconds.
+  swell: ({ from = 196, to = 262, dur = 4, volume = 0.045 } = {}) => {
+    const ac = audio();
+    if (!ac) return;
+    const t = ac.currentTime;
+    for (const detune of [0, 3]) { // two voices, slightly apart, for a warm "pad"
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine';
+      osc.detune.value = detune;
+      osc.frequency.setValueAtTime(from, t);
+      osc.frequency.exponentialRampToValueAtTime(to, t + dur);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(volume, t + Math.min(1.2, dur * 0.4));
+      gain.gain.setValueAtTime(volume, t + dur * 0.7);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain).connect(master);
+      osc.start(t);
+      osc.stop(t + dur + 0.05);
+    }
+  },
+  // Garden: planting a seed (a soft low "tuk") and a water drip.
+  plant: () => { noise({ dur: 0.08, volume: 0.06, freq: 500, q: 0.8 }); tone(220, 330, 0.14, 0.05); },
+  drip:  () => tone(vary(1100, 0.1), 520, 0.09, 0.05),
   // Pond: a soft bell. `pitch` in Hz, `pan` from -1 to 1, `volume` optional.
   chime: ({ pitch = 523, pan = 0, volume = 0.06 } = {}) => {
     tone(pitch, pitch, 1.8, volume, 0, pan);

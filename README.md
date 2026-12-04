@@ -27,6 +27,8 @@ js/icons.js           → small shared SVG icons
 js/haptics.js         → tiny vibration ticks on phones (toggle in the hub)
 games/bubblewrap/     → Bubble Wrap: endless sheet to pop (fidget)
 games/pond/           → Still Pond: tap water for ripples + chimes (fidget)
+games/garden/         → Tiny Garden: plant, water, watch it bloom (saved between visits)
+games/breath/         → Cloud Breath: guided breathing (Gentle / Box / Sleepy)
 games/snake/          → Snake (Chill / Classic)
 ```
 
@@ -69,9 +71,9 @@ That's it. The hub shows the card, routes to `#/play/bubbles`, and shows the per
 | --- | --- |
 | Personal best | `api.storage.getBest(mode?)`, `api.storage.setBest(score, mode?)` returns `true` on a new best |
 | Remember a choice | `api.storage.getPref('mode', 'easy')`, `api.storage.setPref('mode', 'hard')` |
-| Sound | `api.sound.play('pop')` (also `'start'`, `'soft'`, `'best'`, `'click'`, `'bubble'`, `'sheet'`, and `'chime'` with `{ pitch, pan, volume }`), does nothing if sound is off. `api.sound.isOn()`, `api.sound.setOn(bool)` |
+| Sound | `api.sound.play('pop')` (also `'start'`, `'soft'`, `'best'`, `'click'`, `'bubble'`, `'sheet'`, `'plant'`, `'drip'`, `'chime'` with `{ pitch, pan, volume }`, and `'swell'` with `{ from, to, dur, volume }`), does nothing if sound is off. `api.sound.isOn()`, `api.sound.setOn(bool)` |
 | Vibration | `api.haptics.tap(8)`, a tiny tick on phones, if the player allows it |
-| Icons | `api.icons.pause`, `.play`, `.back`, `.soundOn`, `.soundOff`, `.up/.down/.left/.right` (SVG strings) |
+| Icons | `api.icons.pause`, `.play`, `.back`, `.soundOn`, `.soundOff`, `.up/.down/.left/.right`, `.refresh`, `.rain`, `.shovel` (SVG strings) |
 | Go home | `api.backToHub()` |
 
 ### Keep it calm (checklist for new games)

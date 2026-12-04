@@ -1,0 +1,30 @@
+/* Tiny Garden — styles for this game only. Loaded when the game mounts. */
+
+.gd-board { align-items: stretch; justify-content: stretch; }
+.gd-board canvas { position: absolute; inset: 0; cursor: pointer; }
+
+.gd-toast {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.95rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+}
+.gd-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.gd-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
