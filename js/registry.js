@@ -7,15 +7,18 @@
  *   emoji       → the card's picture
  *   description → one friendly line
  *   module      → path to the game file, relative to index.html
+ *   note        → (optional) text shown on the card instead of a personal best,
+ *                 for games without a score
  */
 
 export const games = [
+  { id: 'bubblewrap', name: 'Bubble Wrap', emoji: '🫧', description: 'An endless sheet. Pop as many as you like.', module: './games/bubblewrap/bubblewrap.js', note: 'No score. Just pops.' },
+  { id: 'pond', name: 'Still Pond', emoji: '🪷', description: 'Touch the water. Watch it ripple.', module: './games/pond/pond.js', note: 'No score. Just ripples.' },
   { id: 'snake', name: 'Snake', emoji: '🐍', description: 'Glide around, nibble snacks, grow a little.', module: './games/snake/snake.js' },
 ];
 
 /* Placeholder cards so the hub feels complete. Move one up to `games` when it's built. */
 export const comingSoon = [
-  { name: 'Bubble Pop', emoji: '🫧', description: 'Pop soft bubbles at your own pace.' },
   { name: 'Tiny Garden', emoji: '🌷', description: 'Plant something. Watch it grow.' },
   { name: 'Cloud Breath', emoji: '☁️', description: 'Follow a slow, gentle breath.' },
 ];

@@ -54,7 +54,7 @@ export function setBest(gameId, score, variant = 'default') {
 
 /* ---------- Settings ---------- */
 
-const DEFAULT_SETTINGS = { sound: false }; // sound is OFF by default
+const DEFAULT_SETTINGS = { sound: false, haptics: true }; // sound is OFF by default; vibration is a light tick
 
 export function getSettings() {
   return { ...DEFAULT_SETTINGS, ...read('settings', {}) };

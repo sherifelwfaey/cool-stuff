@@ -24,7 +24,10 @@ js/registry.js        → THE list of games (one line per game)
 js/storage.js         → personal bests, settings, per-game preferences (localStorage)
 js/sound.js           → soft Web Audio sounds (off by default)
 js/icons.js           → small shared SVG icons
-games/snake/snake.js  → the Snake game
+js/haptics.js         → tiny vibration ticks on phones (toggle in the hub)
+games/bubblewrap/     → Bubble Wrap: endless sheet to pop (fidget)
+games/pond/           → Still Pond: tap water for ripples + chimes (fidget)
+games/snake/          → Snake (Chill / Classic)
 ```
 
 ## How to add a new game
@@ -53,6 +56,10 @@ games/snake/snake.js  → the Snake game
    ```
 
    (And remove its placeholder from `comingSoon` if it had one.)
+   No score in your game? Add `note: 'No score. Just pops.'` and the card shows that instead of a best.
+
+   Want game-only styles? Put a CSS file next to your game and load it in `mount()`.
+   See `games/bubblewrap/bubblewrap.js` for the 5-line pattern (and remove it in `unmount()`).
 
 That's it. The hub shows the card, routes to `#/play/bubbles`, and shows the personal best.
 
@@ -62,7 +69,8 @@ That's it. The hub shows the card, routes to `#/play/bubbles`, and shows the per
 | --- | --- |
 | Personal best | `api.storage.getBest(mode?)`, `api.storage.setBest(score, mode?)` returns `true` on a new best |
 | Remember a choice | `api.storage.getPref('mode', 'easy')`, `api.storage.setPref('mode', 'hard')` |
-| Sound | `api.sound.play('pop')` (also `'start'`, `'soft'`, `'best'`, `'click'`), does nothing if sound is off. `api.sound.isOn()`, `api.sound.setOn(bool)` |
+| Sound | `api.sound.play('pop')` (also `'start'`, `'soft'`, `'best'`, `'click'`, `'bubble'`, `'sheet'`, and `'chime'` with `{ pitch, pan, volume }`), does nothing if sound is off. `api.sound.isOn()`, `api.sound.setOn(bool)` |
+| Vibration | `api.haptics.tap(8)`, a tiny tick on phones, if the player allows it |
 | Icons | `api.icons.pause`, `.play`, `.back`, `.soundOn`, `.soundOff`, `.up/.down/.left/.right` (SVG strings) |
 | Go home | `api.backToHub()` |
 

@@ -1,0 +1,106 @@
+/* Bubble Wrap — styles for this game only. Loaded when the game mounts. */
+
+.bw-board { flex-direction: column; }
+
+.bw-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--gap) * 0.6);
+  padding: 18px;
+  border-radius: 28px;
+  background: rgba(var(--tint), 0.06);
+  border: 1px solid rgba(var(--tint), 0.14);
+}
+
+.bw-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.bw-bubble {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  /* A glossy little dome: bright highlight + soft tinted body + shadow underneath */
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.7) 0 7%, rgba(255, 255, 255, 0.12) 20%, transparent 42%),
+    radial-gradient(circle at 50% 58%, rgba(var(--tint), 0.55), rgba(var(--tint), 0.26) 72%);
+  box-shadow:
+    inset 0 -5px 10px rgba(0, 0, 0, 0.18),
+    inset 0 2px 3px rgba(255, 255, 255, 0.2),
+    0 4px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 120ms ease;
+  touch-action: none;
+}
+.bw-bubble:hover:not(.popped) { transform: scale(1.04); }
+
+/* Popped: flattened, slightly crinkled plastic */
+.bw-bubble.popped {
+  cursor: default;
+  transform: scale(0.86);
+  background:
+    linear-gradient(115deg, transparent 44%, rgba(255, 255, 255, 0.08) 45% 48%, transparent 49%),
+    linear-gradient(35deg, transparent 52%, rgba(255, 255, 255, 0.06) 53% 55%, transparent 56%),
+    rgba(var(--tint), 0.06);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.3);
+  animation: bw-pop 260ms ease-out;
+}
+
+/* A soft ring that puffs outward when a bubble pops */
+.bw-bubble.popped::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--tint), 0.7);
+  opacity: 0;
+  animation: bw-ring 420ms ease-out;
+  pointer-events: none;
+}
+
+@keyframes bw-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(0.72); }
+  70%  { transform: scale(0.94); }
+  100% { transform: scale(0.86); }
+}
+@keyframes bw-ring {
+  0%   { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Sheet leaving / arriving */
+.bw-sheet.leaving  { animation: bw-leave 420ms ease-in forwards; }
+.bw-sheet.entering { animation: bw-enter 480ms var(--ease); }
+@keyframes bw-leave { to { transform: translateY(-30px); opacity: 0; } }
+@keyframes bw-enter { from { transform: translateY(30px); opacity: 0; } }
+
+.bw-toast {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.95);
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+}
+.bw-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+.bw-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
